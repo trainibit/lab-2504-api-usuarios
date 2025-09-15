@@ -44,4 +44,7 @@ public class User {
     @Column(name = "planet")
     private String planet;
 
+    @Column(name = "pet")
+    private String pet;
+
 }

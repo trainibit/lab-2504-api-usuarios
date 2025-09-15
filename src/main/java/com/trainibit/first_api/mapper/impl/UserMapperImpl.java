@@ -33,6 +33,7 @@ public class UserMapperImpl implements UserMapper {
 
         userResponse.setPlanet(user.getPlanet());
 
+        userResponse.setPet(user.getPet());
 
         return userResponse;
     }

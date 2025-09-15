@@ -1,11 +1,13 @@
 package com.trainibit.first_api.service.impl;
 
+import com.trainibit.first_api.client.PetClient;
 import com.trainibit.first_api.client.PlanetClient;
 import com.trainibit.first_api.entity.User;
 import com.trainibit.first_api.mapper.UserMapper;
 import com.trainibit.first_api.repository.UserRepository;
 import com.trainibit.first_api.request.UserRequest;
 import com.trainibit.first_api.response.UserResponse;
+import com.trainibit.first_api.response.external.PetResponse;
 import com.trainibit.first_api.response.external.PlanetResponse;
 import com.trainibit.first_api.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,8 +27,10 @@ public class UserServiceImpl implements UserService {
     private PlanetClient planetClient;
 
     @Autowired
-    private UserMapper userMapper;
+    private PetClient petClient;
 
+    @Autowired
+    private UserMapper userMapper;
 
     @Override
     public List<UserResponse> getAll() {
@@ -52,6 +56,17 @@ public class UserServiceImpl implements UserService {
         PlanetResponse randomPlanet = planetClient.getPlanetById(randomNumber);
 
         newUser.setPlanet(randomPlanet.getResult().getProperties().getName());
+
+        // Lógica para la mascota
+        int randomPetNumber = random.nextInt(80)+ 1;
+        PetResponse randomPet = petClient.getPetById(randomPetNumber);
+        //PetResponse randomPet = petClient.getPetById(1);
+
+        if (randomPet == null) {
+            newUser.setPet("No Pet");
+        } else {
+            newUser.setPet(randomPet.getName());
+        }
 
         return userMapper.entityToResponse(userRepository.save(newUser));
     }
