@@ -13,6 +13,7 @@ import java.util.List;
 
 @Service
 public class UserMapperImpl implements UserMapper {
+
     @Override
     public UserResponse entityToResponse(User user) {
         UserResponse userResponse = new UserResponse();
@@ -30,6 +31,8 @@ public class UserMapperImpl implements UserMapper {
 
         userResponse.setBirthDate(birthdate);
         userResponse.setAge(period.getYears() + " years, " + period.getMonths() + " months and " + period.getDays() + " days" );
+        userResponse.setPlanet(user.getPlanet());
+        userResponse.setPet(user.getPet());
 
         return userResponse;
     }
